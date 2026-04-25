@@ -1,0 +1,33 @@
+pipeline:
+  raw_log_dir: data/raw
+  database: data/events.db
+  batch_size: 500
+
+splunk:
+  host: localhost
+  port: 8089
+  hec_port: 8088
+  hec_token: ""
+  index: threat_lens
+  enabled: false
+
+enrichment:
+  feeds_dir: data/feeds
+  known_bad_ips: data/feeds/known_bad_ips.csv
+  known_bad_domains: data/feeds/known_bad_domains.csv
+
+detection:
+  rules_dir: threat_lens/detect/rules
+  alert_threshold: medium
+
+triage:
+  auto_escalate_critical: true
+  sla_hours:
+    critical: 4
+    high: 24
+    medium: 72
+    low: 168
+
+reporting:
+  output_dir: data/reports
+  format: markdown
