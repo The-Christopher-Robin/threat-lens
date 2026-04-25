@@ -1,0 +1,16 @@
+name: Service Enumeration
+id: DET-004
+description: Connections to multiple well-known service ports from a single host
+mitre_tactic: discovery
+mitre_technique: T1046
+severity: medium
+conditions:
+  - field: event_type
+    operator: equals
+    value: firewall
+  - field: action
+    operator: not_equals
+    value: blocked
+threshold: 8
+window_minutes: 5
+group_by: source_ip

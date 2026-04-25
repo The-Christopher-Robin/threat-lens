@@ -1,0 +1,13 @@
+name: Large Outbound Data Transfer
+id: DET-009
+description: Unusually large outbound data volume to external host
+mitre_tactic: exfiltration
+mitre_technique: T1048
+severity: high
+conditions:
+  - field: bytes_sent
+    operator: gt
+    value: 50000000
+  - field: event_type
+    operator: equals
+    value: firewall

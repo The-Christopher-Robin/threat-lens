@@ -1,0 +1,13 @@
+name: Unauthorized Admin Access
+id: DET-016
+description: Non-admin user accessing administrative endpoints or interfaces
+mitre_tactic: privilege-escalation
+mitre_technique: T1078
+severity: high
+conditions:
+  - field: dest_port
+    operator: in
+    value: [8443, 9090, 8080]
+  - field: action
+    operator: equals
+    value: allowed

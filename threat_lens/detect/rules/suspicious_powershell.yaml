@@ -1,0 +1,13 @@
+name: Suspicious PowerShell Execution
+id: DET-017
+description: PowerShell launched with encoded command or download cradle patterns
+mitre_tactic: execution
+mitre_technique: T1059.001
+severity: high
+conditions:
+  - field: process
+    operator: regex
+    value: "(powershell.*-enc|powershell.*downloadstring|powershell.*iex)"
+  - field: event_type
+    operator: equals
+    value: endpoint

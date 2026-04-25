@@ -1,0 +1,16 @@
+name: After-Hours Login
+id: DET-021
+description: Successful authentication outside normal business hours (before 6am or after 10pm)
+mitre_tactic: initial-access
+mitre_technique: T1078
+severity: low
+conditions:
+  - field: action
+    operator: equals
+    value: allowed
+  - field: event_type
+    operator: equals
+    value: syslog
+  - field: username
+    operator: not_equals
+    value: ""

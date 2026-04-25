@@ -1,0 +1,13 @@
+name: Security Log Cleared
+id: DET-014
+description: Windows security event log or syslog was cleared, possible evidence destruction
+mitre_tactic: defense-evasion
+mitre_technique: T1070.001
+severity: critical
+conditions:
+  - field: action
+    operator: equals
+    value: log_cleared
+  - field: event_type
+    operator: equals
+    value: endpoint

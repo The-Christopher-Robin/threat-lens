@@ -1,0 +1,16 @@
+name: Failed Login Spike
+id: DET-005
+description: Abnormal burst of authentication failures targeting a single host
+mitre_tactic: credential-access
+mitre_technique: T1110
+severity: high
+conditions:
+  - field: action
+    operator: equals
+    value: denied
+  - field: event_type
+    operator: equals
+    value: syslog
+threshold: 8
+window_minutes: 10
+group_by: dest_ip

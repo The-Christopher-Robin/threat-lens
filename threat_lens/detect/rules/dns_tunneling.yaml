@@ -1,0 +1,16 @@
+name: DNS Tunneling Suspected
+id: DET-010
+description: High volume of DNS queries to a single domain, possible data exfiltration via DNS
+mitre_tactic: command-and-control
+mitre_technique: T1071.004
+severity: high
+conditions:
+  - field: dest_port
+    operator: equals
+    value: 53
+  - field: event_type
+    operator: equals
+    value: firewall
+threshold: 20
+window_minutes: 5
+group_by: source_ip

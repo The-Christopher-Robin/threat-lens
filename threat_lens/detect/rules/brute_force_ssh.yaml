@@ -1,0 +1,16 @@
+name: SSH Brute Force
+id: DET-001
+description: Multiple failed SSH login attempts from a single source within a short window
+mitre_tactic: credential-access
+mitre_technique: T1110
+severity: high
+conditions:
+  - field: dest_port
+    operator: equals
+    value: 22
+  - field: action
+    operator: equals
+    value: denied
+threshold: 5
+window_minutes: 5
+group_by: source_ip

@@ -1,0 +1,19 @@
+name: Impossible Travel Login
+id: DET-022
+description: Authentication from geographically distant IPs within implausible timeframe
+mitre_tactic: initial-access
+mitre_technique: T1078
+severity: high
+conditions:
+  - field: action
+    operator: equals
+    value: allowed
+  - field: event_type
+    operator: equals
+    value: syslog
+  - field: username
+    operator: not_equals
+    value: ""
+threshold: 2
+window_minutes: 30
+group_by: username

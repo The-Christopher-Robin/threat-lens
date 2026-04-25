@@ -1,0 +1,19 @@
+name: Encrypted C2 Channel
+id: DET-020
+description: Outbound encrypted traffic on non-standard port to unknown destination
+mitre_tactic: command-and-control
+mitre_technique: T1573
+severity: high
+conditions:
+  - field: dest_port
+    operator: not_in
+    value: [443, 8443, 993, 995]
+  - field: protocol
+    operator: equals
+    value: tcp
+  - field: bytes_sent
+    operator: gt
+    value: 10000
+  - field: event_type
+    operator: equals
+    value: firewall

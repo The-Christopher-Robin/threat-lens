@@ -1,0 +1,16 @@
+name: Port Scan Detected
+id: DET-003
+description: Single source probing multiple ports on a target host
+mitre_tactic: discovery
+mitre_technique: T1046
+severity: medium
+conditions:
+  - field: action
+    operator: in
+    value: [blocked, denied]
+  - field: event_type
+    operator: equals
+    value: firewall
+threshold: 10
+window_minutes: 3
+group_by: source_ip

@@ -1,0 +1,16 @@
+name: RDP Brute Force
+id: DET-002
+description: Repeated failed RDP authentication attempts suggesting credential guessing
+mitre_tactic: credential-access
+mitre_technique: T1110.001
+severity: high
+conditions:
+  - field: dest_port
+    operator: equals
+    value: 3389
+  - field: action
+    operator: equals
+    value: denied
+threshold: 5
+window_minutes: 10
+group_by: source_ip

@@ -1,0 +1,13 @@
+name: Privilege Escalation Attempt
+id: DET-007
+description: Process or user gained elevated privileges outside normal admin workflow
+mitre_tactic: privilege-escalation
+mitre_technique: T1068
+severity: critical
+conditions:
+  - field: action
+    operator: equals
+    value: privilege_escalation
+  - field: event_type
+    operator: equals
+    value: endpoint

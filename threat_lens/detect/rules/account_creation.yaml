@@ -1,0 +1,13 @@
+name: Unauthorized Account Creation
+id: DET-006
+description: New local account created outside of provisioning workflow
+mitre_tactic: persistence
+mitre_technique: T1136
+severity: high
+conditions:
+  - field: action
+    operator: equals
+    value: account_created
+  - field: event_type
+    operator: equals
+    value: endpoint

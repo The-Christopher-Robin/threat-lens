@@ -1,0 +1,16 @@
+name: Firewall Drop Spike
+id: DET-008
+description: Surge of blocked connections from a single IP suggesting reconnaissance or attack
+mitre_tactic: discovery
+mitre_technique: T1018
+severity: medium
+conditions:
+  - field: action
+    operator: equals
+    value: blocked
+  - field: event_type
+    operator: equals
+    value: firewall
+threshold: 15
+window_minutes: 5
+group_by: source_ip

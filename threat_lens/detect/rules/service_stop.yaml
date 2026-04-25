@@ -1,0 +1,13 @@
+name: Critical Service Stopped
+id: DET-019
+description: Security-related service or agent was stopped unexpectedly
+mitre_tactic: impact
+mitre_technique: T1489
+severity: critical
+conditions:
+  - field: action
+    operator: equals
+    value: service_stopped
+  - field: event_type
+    operator: equals
+    value: endpoint

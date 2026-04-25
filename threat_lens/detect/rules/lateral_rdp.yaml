@@ -1,0 +1,16 @@
+name: Lateral Movement via RDP
+id: DET-011
+description: Internal host initiating RDP to another internal host
+mitre_tactic: lateral-movement
+mitre_technique: T1021.001
+severity: high
+conditions:
+  - field: dest_port
+    operator: equals
+    value: 3389
+  - field: action
+    operator: equals
+    value: allowed
+  - field: source_ip
+    operator: regex
+    value: "^(10\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|192\\.168\\.)"

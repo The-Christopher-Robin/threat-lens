@@ -1,0 +1,13 @@
+name: Data Staging for Exfiltration
+id: DET-018
+description: Large file copy or archive creation in temp directories
+mitre_tactic: collection
+mitre_technique: T1074
+severity: medium
+conditions:
+  - field: process
+    operator: regex
+    value: "(7z|rar|zip|tar|compress)"
+  - field: event_type
+    operator: equals
+    value: endpoint
