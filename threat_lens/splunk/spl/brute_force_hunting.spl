@@ -1,0 +1,8 @@
+index=threat_lens action="denied" dest_port IN (22, 3389)
+| bin _time span=5m
+| stats count by _time, src_ip, dest_port
+| where count >= 5
+| lookup known_bad_ips.csv ip AS src_ip OUTPUT threat_type, confidence
+| eval alert_severity=if(isnotnull(threat_type), "critical", "high")
+| sort -count
+| table _time, src_ip, dest_port, count, threat_type, confidence, alert_severity

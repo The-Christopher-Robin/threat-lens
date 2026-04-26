@@ -1,0 +1,6 @@
+domain,threat_type,confidence,source
+evil-c2-server.example.com,c2,high,threat_intel_feed
+phishing-login.example.net,phishing,high,phishtank
+malware-drop.example.org,malware_distribution,medium,virustotal
+crypto-miner-pool.example.com,cryptomining,medium,abuse_ch
+data-exfil.example.net,exfiltration,high,internal_investigation

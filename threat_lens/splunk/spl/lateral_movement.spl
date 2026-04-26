@@ -1,0 +1,6 @@
+index=threat_lens dest_port IN (3389, 445, 5985, 22) action="allowed"
+    (src_ip="10.*" OR src_ip="192.168.*" OR src_ip="172.16.*")
+| stats count, values(dest_port) as target_ports, dc(dst_ip) as unique_targets by src_ip
+| where count > 2 OR unique_targets > 1
+| sort -unique_targets, -count
+| table src_ip, unique_targets, target_ports, count

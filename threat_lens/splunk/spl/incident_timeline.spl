@@ -1,0 +1,5 @@
+index=threat_lens src_ip="$SRC_IP$"
+| sort _time
+| eval event_summary=action . " -> " . dst_ip . ":" . dest_port
+| table _time, src_ip, event_summary, event_type, severity, username, process
+| head 200

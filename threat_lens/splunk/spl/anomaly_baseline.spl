@@ -1,0 +1,10 @@
+index=threat_lens
+| bin _time span=1h
+| stats count as event_count,
+        dc(src_ip) as unique_sources,
+        dc(dest_port) as unique_ports,
+        sum(bytes_sent) as total_bytes by _time
+| eventstats avg(event_count) as avg_events, stdev(event_count) as std_events
+| eval zscore=round((event_count - avg_events) / std_events, 2)
+| where zscore > 2
+| table _time, event_count, unique_sources, unique_ports, total_bytes, zscore

@@ -1,0 +1,7 @@
+ip,threat_type,confidence,source,last_seen
+203.0.113.50,botnet_c2,high,abuse_ch,2026-04-20
+198.51.100.23,scanner,high,shodan_honeypot,2026-04-18
+203.0.113.99,phishing,medium,phishtank,2026-04-15
+91.234.56.78,tor_exit,medium,tor_project,2026-04-22
+185.220.101.33,brute_force,high,fail2ban_feed,2026-04-21
+45.33.32.156,scanner,low,internal_honeypot,2026-04-10

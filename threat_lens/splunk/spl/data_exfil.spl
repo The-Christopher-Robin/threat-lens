@@ -1,0 +1,7 @@
+index=threat_lens event_type="firewall" action="allowed"
+| where bytes_sent > 10000000
+| stats sum(bytes_sent) as total_bytes, count as connection_count by src_ip, dst_ip
+| eval total_mb=round(total_bytes/1048576, 2)
+| where total_mb > 50
+| sort -total_mb
+| table src_ip, dst_ip, total_mb, connection_count
